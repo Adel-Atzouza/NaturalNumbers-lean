@@ -43,7 +43,7 @@ theorem succ_eq_add_one (a : MyNat) : succ a = a + 1 := by
   rw [add_succ]
   rw [add_zero]
 
-theorem add_com (a b : MyNat) : a + b = b + a := by
+theorem add_comm (a b : MyNat) : a + b = b + a := by
   induction b with
   | zero =>
     rw [← zero_eq_zero]
@@ -51,7 +51,20 @@ theorem add_com (a b : MyNat) : a + b = b + a := by
   | succ h hd =>
     rw [add_succ, succ_add]
     rw [hd]
-    
+
+theorem add_assoc (a b c : MyNat) : a + b + c = a + (b + c) := by
+  induction c with
+    | zero =>
+      rw [← zero_eq_zero]
+      repeat rw [add_zero]
+    | succ h hd =>
+      repeat rw [add_succ]
+      rw [hd]
+
+theorem add_right_comm (a b c : MyNat) : a + b + c = a + c + b := by
+  repeat rw [add_assoc]
+  rw [add_comm c]
+
 attribute [irreducible] MyNat.add
 
 end MyNat
