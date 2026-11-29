@@ -12,18 +12,46 @@ instance : Add MyNat where
 
 
 -- Theorems for Natural Number Game
+
+theorem add_succ (a b : MyNat) : a + succ b = succ (a + b) := by
+  rfl
+
 theorem add_zero (a : MyNat) : a + 0 = a := by
   rw [zero_eq_zero]
   rfl
 
-theorem add_succ (a b : MyNat) : a + succ b = succ (a + b) := by
-  rfl
+theorem zero_add (a : MyNat) : 0 + a = a := by
+  induction a with
+  | zero => 
+    rw [zero_eq_zero]
+    rfl
+  | succ h hd =>
+    rw [add_succ]
+    rw [hd]
+
+theorem succ_add (a b : MyNat) : succ a + b = succ (a + b) := by
+  induction b with
+  | zero =>
+    rw [← zero_eq_zero]
+    repeat rw [add_zero]
+  | succ h hd =>
+    repeat rw [add_succ]
+    rw [hd]
 
 theorem succ_eq_add_one (a : MyNat) : succ a = a + 1 := by
   rw [one_eq_succ_zero]
   rw [add_succ]
   rw [add_zero]
 
+theorem add_com (a b : MyNat) : a + b = b + a := by
+  induction b with
+  | zero =>
+    rw [← zero_eq_zero]
+    rw [add_zero, zero_add]
+  | succ h hd =>
+    rw [add_succ, succ_add]
+    rw [hd]
+    
 attribute [irreducible] MyNat.add
 
 end MyNat
