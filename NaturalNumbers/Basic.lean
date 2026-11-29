@@ -14,6 +14,9 @@ instance (n : Nat) : OfNat MyNat n where
 
 
 -- Theorems for the Natural Number Game
+theorem zero_eq_zero : (0 : MyNat) = zero := by
+  rfl
+
 theorem one_eq_succ_zero : (1 : MyNat) = succ 0 := by
   rfl
 
@@ -26,5 +29,6 @@ theorem three_eq_succ_two : (3 : MyNat) = succ 2 := by
 theorem four_eq_succ_three : (4 : MyNat) = succ 3 := by
   rfl
 
+attribute [irreducible] MyNat.ofNat
 
 end MyNat

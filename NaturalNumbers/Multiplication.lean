@@ -10,4 +10,6 @@ def mul (a b : MyNat) : MyNat :=
 instance : Mul MyNat where
   mul := mul
 
+attribute [irreducible] MyNat.mul
+
 end MyNat

@@ -1,0 +1,6 @@
+import NaturalNumbers
+
+open MyNat
+
+example : (2 : MyNat) = succ (succ 0) := by
+  rfl
