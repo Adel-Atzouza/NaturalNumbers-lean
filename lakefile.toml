@@ -1,0 +1,10 @@
+name = "NaturalNumbers"
+version = "0.1.0"
+defaultTargets = ["naturalnumbers"]
+
+[[lean_lib]]
+name = "NaturalNumbers"
+
+[[lean_exe]]
+name = "naturalnumbers"
+root = "Main"

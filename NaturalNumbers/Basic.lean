@@ -1,0 +1,30 @@
+inductive MyNat where
+  | zero : MyNat
+  | succ : MyNat → MyNat
+
+namespace MyNat
+
+def ofNat (n : Nat) : MyNat :=
+  match n with
+  | 0 => zero
+  | Nat.succ n => succ (ofNat n)
+
+instance (n : Nat) : OfNat MyNat n where
+  ofNat := MyNat.ofNat n
+
+
+-- Theorems for the Natural Number Game
+theorem one_eq_succ_zero : (1 : MyNat) = succ 0 := by
+  rfl
+
+theorem two_eq_succ_one : (2 : MyNat) = succ 1 := by
+  rfl
+
+theorem three_eq_succ_two : (3 : MyNat) = succ 2 := by
+  rfl
+
+theorem four_eq_succ_three : (4 : MyNat) = succ 3 := by
+  rfl
+
+
+end MyNat
