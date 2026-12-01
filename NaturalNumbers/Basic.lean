@@ -12,6 +12,13 @@ def ofNat (n : Nat) : MyNat :=
 instance (n : Nat) : OfNat MyNat n where
   ofNat := MyNat.ofNat n
 
+def toNat (n : MyNat) : Nat :=
+  match n with
+  | zero => 0
+  | succ n => Nat.succ (toNat n)
+
+instance : Repr MyNat where
+  reprPrec n _ := repr (toNat n)
 
 -- Theorems for the Natural Number Game
 theorem zero_eq_zero : (0 : MyNat) = zero := by
